@@ -1,0 +1,25 @@
+Zombie models used by Zombie Arena on the Medium and High graphics presets.
+Quaternius' file is used as provided (scaled at runtime). The other three files had no animation: they were given a
+skeleton, skin weights and the "Walk"/"Attack" clips by tools/rig-zombies/rig_zombies.py (the original files are kept in
+tools/rig-zombies/originals). Their geometry and textures are unchanged, except that the halloween zombie's original
+372-bone skeleton was replaced by an 11-bone one.
+
+quaternius-zombie.glb — "Animated Zombie" by Quaternius
+    Licence: CC0 1.0 (public domain) as published by the author — https://quaternius.com
+    NOTE: the file itself carries no licence metadata. Please confirm on the page you downloaded it from.
+
+mad-zombie.glb — "Mad Zombie!" by MadGamesmith
+    Source:  https://sketchfab.com/3d-models/mad-zombie-3ae800207d764fcebb16db191ca35eca
+    Licence: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/  (attribution REQUIRED; shown in the game menu)
+    CHANGES: a skeleton, skin weights and Walk/Attack animations were added (indicated in the game menu, as CC BY requires).
+
+troll.glb — "Troll Character Example" by fwdaveb
+    Source:  https://sketchfab.com/3d-models/troll-character-example-72e1822d95d345dc9dff17283539f047
+    Licence: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/  (attribution REQUIRED; shown in the game menu)
+    CHANGES: a skeleton, skin weights and Walk/Attack animations were added (indicated in the game menu, as CC BY requires).
+
+halloween-zombie.glb — texture name "Halloween Texture", exported with Blender
+    AUTHOR AND LICENCE UNKNOWN: the file carries no author or licence information.
+    Before publishing the site, find where this model came from and confirm that its licence allows this use,
+    then add the credit here and in ZOMBIE_MODELS (features/zombie-survival/engine/ZombieConfig.ts).
+    (It was also given a new skeleton and animations by the script above; its licence may require saying so.)

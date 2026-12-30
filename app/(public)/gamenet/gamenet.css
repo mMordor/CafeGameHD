@@ -1,0 +1,43 @@
+/* افکت حرکت نرم و آهسته تصویر پس‌زمینه (Ken Burns) */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+.hero-bg-active {
+  animation: kenBurnsSlow 7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ماسک ورود و خروج خطوط متن مشابه ویدیوی مرجع */
+.reveal-mask {
+  overflow: hidden;
+}
+
+.reveal-item {
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s ease;
+  will-change: transform, opacity, filter;
+}
+
+.reveal-enter {
+  transform: translateY(0%);
+  opacity: 1;
+  filter: blur(0px);
+}
+
+.reveal-exit {
+  transform: translateY(-105%);
+  opacity: 0;
+  filter: blur(6px);
+}
+
+.reveal-hidden {
+  transform: translateY(115%);
+  opacity: 0;
+  filter: blur(4px);
+}

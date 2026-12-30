@@ -1,0 +1,185 @@
+/* =====================================================================================
+   Layout of the CharacterParallax scenes (components/gamenet/CharacterParallax.tsx).
+
+   PORTRAIT screens (phones, tablets held upright): text on top, the figure below it. The figure's area is
+   whatever height is left under the text, so they can never overlap, whatever the text length.
+   LANDSCAPE screens (aspect ratio >= 1:1): two halves side by side; the figure stands in one half, the text in
+   the other. The choice is made by aspect ratio, not by width, so a phone held sideways gets the side-by-side
+   layout and a narrow desktop window gets the stacked one.
+
+   The figure is a transparent PNG that may have empty margins. Each character config states them (padLeft /
+   padRight), and --cs / --es translate the picture by that share of its DRAWN width (container query units)
+   so the visible figure is centred (portrait) or touches its outer edge (landscape).
+   ===================================================================================== */
+
+:root {
+  --cp-nav: 5rem; /* room for the fixed site header */
+}
+@media (min-width: 641px) {
+  :root { --cp-nav: 5.6rem; }
+}
+
+.cp-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--cp-nav);
+  pointer-events: none;
+}
+
+/* ---------- text ---------- */
+.cp-text {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding-inline: 1.25rem;
+}
+.cp-text-inner {
+  width: 100%;
+  max-width: 36rem;
+  text-align: center;
+}
+.cp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(0.4rem, 1.6svh, 1.5rem);
+}
+.cp-title {
+  font-weight: 900;
+  line-height: 1.55;
+  color: #fff;
+  font-size: clamp(1.2rem, 4.6vw, 2.25rem);
+}
+.cp-desc {
+  margin: clamp(0.4rem, 1.5svh, 1.5rem) auto 0;
+  max-width: 28rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: clamp(0.78rem, 2.7vw, 1rem);
+}
+.cp-feature {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(0.6rem, 2svh, 2rem);
+}
+/* short portrait screens: keep the description to two lines so the figure keeps room */
+@media (max-height: 620px) {
+  .cp-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+/* ---------- figure ---------- */
+.cp-art {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 0.25rem;
+}
+.cp-stage {
+  position: absolute;
+  inset: 0;
+  container-type: size; /* its size is the box the figure must fit in */
+}
+.cp-figure {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* never stretched: it is scaled to fit both the width and the height */
+  object-position: center bottom;
+  user-select: none;
+  transform-origin: bottom center;
+  scale: var(--k, 1);
+  rotate: var(--rot, 0deg);
+  translate: calc(var(--cs, 0) * min(100cqw, 100cqh * var(--r, 1))) 0;
+  filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- landscape: side by side ---------- */
+@media (min-aspect-ratio: 1/1) {
+  .cp-scene { display: block; padding-top: 0; }
+
+  .cp-text,
+  .cp-art {
+    position: absolute;
+    top: var(--cp-nav);
+    bottom: 0;
+    width: 50%;
+    margin: 0;
+  }
+  .cp-text {
+    display: flex;
+    align-items: center;
+    bottom: 3.5rem; /* keep clear of the progress bar */
+    padding-inline: clamp(1rem, 3.5vw, 4rem);
+    direction: ltr; /* physical left/right placement; the text itself is RTL (see .cp-text-inner) */
+  }
+  .cp-text-inner { direction: rtl; text-align: right; max-width: 34rem; }
+  .cp-meta, .cp-feature { justify-content: flex-start; }
+  .cp-title { font-size: clamp(1.05rem, 1.5vw + 2.8svh, 3rem); }
+  .cp-desc { margin-inline: 0; font-size: clamp(0.7rem, 0.55vw + 1.3svh, 1.05rem); line-height: 1.8; max-width: 30rem; }
+  .cp-meta { margin-bottom: clamp(0.3rem, 1.8svh, 1.5rem); }
+
+  /* figure on the left, text on the right (and the other way round) */
+  .cp-scene[data-side="left"] .cp-art { left: 0; }
+  .cp-scene[data-side="left"] .cp-text { right: 0; justify-content: flex-start; }
+  .cp-scene[data-side="right"] .cp-art { right: 0; }
+  .cp-scene[data-side="right"] .cp-text { left: 0; justify-content: flex-end; }
+
+  /* the stage: bottom-aligned, never taller than 56rem on huge screens, a little air at the screen edge */
+  .cp-stage {
+    inset: auto;
+    bottom: 0;
+    height: min(100%, 56rem);
+    left: var(--cp-inset);
+    right: var(--cp-inset);
+  }
+  .cp-scene { --cp-inset: clamp(0.5rem, 4vw, 5rem); }
+  /* a picture whose outer edge is cut off (a bust, a crop) goes right to the screen edge */
+  .cp-scene[data-side="left"][data-bleed="true"] .cp-stage { left: 0; }
+  .cp-scene[data-side="right"][data-bleed="true"] .cp-stage { right: 0; }
+
+  .cp-scene[data-side="left"] .cp-figure { object-position: left bottom; translate: calc(var(--es, 0) * min(100cqw, 100cqh * var(--r, 1))) 0; }
+  .cp-scene[data-side="right"] .cp-figure { object-position: right bottom; translate: calc(var(--es, 0) * min(100cqw, 100cqh * var(--r, 1))) 0; }
+}
+/* landscape phones: no room for the long text */
+@media (min-aspect-ratio: 1/1) and (max-height: 430px) {
+  .cp-desc { display: none; }
+  .cp-feature { margin-top: 0.5rem; }
+}
+
+/* ---------- intro scene ---------- */
+.cp-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cp-nav) 1.5rem 4.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+.cp-intro-title {
+  font-weight: 900;
+  line-height: 1.5;
+  color: #fff;
+  text-shadow: 0 5px 30px rgba(0, 0, 0, 0.8);
+  font-size: clamp(1.9rem, 6.5vw + 1.5svh, 4.5rem);
+}
+.cp-intro-desc {
+  margin: clamp(0.6rem, 2svh, 1.5rem) auto 0;
+  max-width: 36rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+}
+.cp-intro-hint { margin-top: clamp(1rem, 4svh, 3rem); display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+@media (max-height: 520px) {
+  .cp-intro-desc { display: none; }
+  .cp-intro-badge { margin-bottom: 0.75rem !important; }
+}

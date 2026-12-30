@@ -1,0 +1,4 @@
+gun.glb — "3d lowpoly gun" by sadafazmat600
+Source:  https://sketchfab.com/3d-models/3d-lowpoly-gun-7b1fb8193b0646899eb90b667c0d8c5f
+License: CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+Used unmodified (scaled and oriented at runtime) as the first-person weapon in Zombie Arena.

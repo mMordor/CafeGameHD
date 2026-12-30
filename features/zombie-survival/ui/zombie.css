@@ -1,0 +1,178 @@
+/* Zombie Arena — all selectors are prefixed .za- so nothing leaks into the rest of the site. */
+.za-root { position: fixed; inset: 0; background: #0b0d12; color: #f1f3f8; overflow: hidden; }
+.za-canvas-wrap { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.za-canvas-wrap canvas { display: block; outline: none; }
+
+.za-loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0d12; color: #f1f3f8; font-size: 1.1rem; }
+
+.za-crosshair { position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.7); pointer-events: none; }
+
+.za-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(6, 8, 12, 0.55); backdrop-filter: blur(3px); overflow-y: auto; }
+.za-panel { width: min(520px, 100%); padding: 28px 26px; border-radius: 18px; background: rgba(18, 21, 30, 0.92); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); text-align: center; }
+.za-title { margin: 0; font-family: var(--font-galada), var(--font-vazir), sans-serif; font-size: 3rem; line-height: 1.1; color: #ff5b3a; text-shadow: 0 0 24px rgba(255, 91, 58, 0.4); direction: ltr; }
+.za-title-sm { font-family: inherit; font-size: 1.6rem; color: #f1f3f8; text-shadow: none; direction: rtl; }
+.za-subtitle { margin: 4px 0 18px; font-size: 1.15rem; font-weight: 700; }
+
+.za-help { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; text-align: right; }
+.za-help kbd { display: inline-block; min-width: 3.2em; margin-inline-end: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); font-family: inherit; font-size: 0.85rem; text-align: center; }
+.za-note, .za-foot { margin: 0 0 14px; font-size: 0.85rem; color: rgba(241, 243, 248, 0.65); line-height: 1.8; }
+.za-foot { margin: 14px 0 0; font-size: 0.78rem; }
+.za-warn { margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 91, 58, 0.14); border: 1px solid rgba(255, 91, 58, 0.4); font-size: 0.88rem; line-height: 1.8; }
+.za-best { margin: 0 0 14px; font-weight: 700; color: #ffd166; }
+
+.za-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; font-size: 0.95rem; }
+.za-field select { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.2); background: #1b2030; color: inherit; font: inherit; }
+
+.za-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.za-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: inherit; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.za-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.za-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.za-btn-primary { background: #ff5b3a; border-color: #ff5b3a; color: #fff; }
+.za-btn-primary:hover:not(:disabled) { background: #ff734f; }
+
+@media (max-width: 520px) {
+  .za-title { font-size: 2.3rem; }
+  .za-panel { padding: 22px 16px; }
+}
+
+/* ---- phase 3: HUD, hit marker, small controls ---- */
+.za-crosshair { z-index: 2; }
+.za-hud { position: absolute; left: 22px; bottom: 18px; z-index: 2; pointer-events: none; direction: rtl; text-align: left; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); }
+.za-ammo { font-weight: 900; line-height: 1; }
+.za-ammo-now { font-size: 2.6rem; }
+.za-ammo-max { font-size: 1.3rem; color: rgba(241, 243, 248, 0.7); }
+.za-ammo-low .za-ammo-now { color: #ff5b3a; }
+.za-reload { margin-top: 6px; font-size: 0.95rem; font-weight: 700; color: #ffd166; }
+.za-reload-hint { color: rgba(241, 243, 248, 0.75); font-weight: 500; }
+
+.za-hitmarker { position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: none; z-index: 2; animation: za-hit 0.22s ease-out forwards; }
+.za-hitmarker::before, .za-hitmarker::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; margin-top: -1px; background: #fff; box-shadow: 0 0 4px rgba(0, 0, 0, 0.8); }
+.za-hitmarker::before { transform: rotate(45deg); }
+.za-hitmarker::after { transform: rotate(-45deg); }
+.za-hitmarker-kill::before, .za-hitmarker-kill::after { background: #ff3b30; height: 3px; }
+@keyframes za-hit { from { opacity: 1; transform: scale(0.7); } to { opacity: 0; transform: scale(1.35); } }
+
+.za-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.za-check input { width: 18px; height: 18px; accent-color: #ff5b3a; }
+.za-field-center { justify-content: center; }
+
+/* ---- phase 4: top bar, health, banner, damage flash, result screens ---- */
+.za-top { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; gap: 10px; pointer-events: none; direction: rtl; }
+.za-stat { min-width: 84px; padding: 6px 14px; border-radius: 12px; background: rgba(8, 10, 16, 0.6); border: 1px solid rgba(255, 255, 255, 0.12); text-align: center; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+.za-stat span { display: block; font-size: 0.7rem; color: rgba(241, 243, 248, 0.7); }
+.za-stat b { font-size: 1.15rem; }
+
+.za-health { position: relative; width: 220px; height: 22px; margin-bottom: 10px; border-radius: 11px; overflow: hidden; background: rgba(8, 10, 16, 0.65); border: 1px solid rgba(255, 255, 255, 0.2); direction: ltr; }
+.za-health-fill { height: 100%; background: linear-gradient(90deg, #2fbf71, #6fe39a); transition: width 0.15s ease-out; }
+.za-health-low { background: linear-gradient(90deg, #d62d20, #ff5b3a); }
+.za-health-text { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+
+.za-banner { position: absolute; top: 24%; left: 0; right: 0; z-index: 2; text-align: center; pointer-events: none; text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8); }
+.za-banner-title { font-size: 3.2rem; font-weight: 900; color: #ff5b3a; }
+.za-banner-sub { font-size: 1.3rem; font-weight: 700; }
+
+.za-damage { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, rgba(255, 0, 0, 0) 40%, rgba(220, 20, 10, 0.7) 100%); animation: za-hurt 0.45s ease-out forwards; }
+@keyframes za-hurt { from { opacity: 1; } to { opacity: 0; } }
+.za-lowhealth { position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 120px rgba(220, 20, 10, 0.45); animation: za-pulse 1.2s ease-in-out infinite; }
+@keyframes za-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+.za-overlay-dead { background: rgba(40, 4, 4, 0.7); }
+.za-title-dead { color: #ff5b3a; }
+.za-stats { margin: 0 0 16px; display: grid; gap: 8px; }
+.za-stats div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.06); }
+.za-stats dt { color: rgba(241, 243, 248, 0.75); }
+.za-stats dd { margin: 0; font-weight: 800; }
+.za-credit { margin: 10px 0 0; font-size: 0.72rem; color: rgba(241, 243, 248, 0.5); line-height: 1.8; }
+.za-credit a { color: inherit; text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .za-top { gap: 6px; }
+  .za-stat { min-width: 64px; padding: 4px 8px; }
+  .za-stat b { font-size: 1rem; }
+  .za-banner-title { font-size: 2.2rem; }
+}
+
+/* ---- phase 5: Cafe shop ---- */
+.za-panel-wide { width: min(720px, 100%); text-align: right; }
+.za-panel-wide .za-title-sm { text-align: center; }
+.za-note-tight { margin-bottom: 10px; text-align: center; }
+.za-shop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.za-shop-head h3 { margin: 0; font-size: 1.15rem; }
+.za-shop-wallet { display: flex; gap: 14px; font-size: 0.95rem; }
+.za-shop-wallet b { color: #ffd166; }
+
+.za-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.za-tab { flex: 1; min-height: 42px; padding: 0 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.05); color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.za-tab-active { background: #ff5b3a; border-color: #ff5b3a; color: #fff; }
+
+.za-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.za-item { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); text-align: right; }
+.za-item-owned { border-color: rgba(111, 227, 154, 0.5); background: rgba(47, 191, 113, 0.1); }
+.za-item-name { font-weight: 800; font-size: 1.02rem; }
+.za-item-desc { font-size: 0.82rem; line-height: 1.7; color: rgba(241, 243, 248, 0.75); flex: 1; }
+.za-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.za-item-price { color: #ffd166; font-weight: 800; }
+.za-item-why { font-size: 0.74rem; color: rgba(255, 140, 120, 0.95); }
+.za-btn-small { min-height: 38px; padding: 0 16px; border-radius: 10px; font-size: 0.9rem; }
+
+.za-shop-msg { min-height: 1.6em; margin: 10px 0 4px; text-align: center; font-weight: 700; font-size: 0.9rem; }
+.za-msg-ok { color: #6fe39a; }
+.za-msg-bad { color: #ff8c78; }
+.za-shop-active { margin: 0 0 6px; font-size: 0.82rem; color: #6fe39a; text-align: center; }
+.za-shop-rule { margin: 0 0 14px; font-size: 0.74rem; line-height: 1.8; color: rgba(241, 243, 248, 0.5); text-align: center; }
+
+@media (max-width: 560px) {
+  .za-items { grid-template-columns: 1fr; }
+}
+
+/* ---- phase 6: touch controls ---- */
+.za-root { height: 100dvh; touch-action: none; overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.za-touchui { position: absolute; inset: 0; z-index: 4; pointer-events: none; user-select: none; -webkit-user-select: none; }
+.za-zone { position: absolute; top: 0; bottom: 0; pointer-events: auto; touch-action: none; }
+.za-zone-move { left: 0; width: 42%; }
+.za-zone-look { left: 42%; right: 0; }
+
+.za-joy { display: none; position: absolute; width: 0; height: 0; pointer-events: none; }
+.za-joy::before { content: ""; position: absolute; width: 124px; height: 124px; margin: -62px 0 0 -62px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.08); }
+.za-joy-knob { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255, 255, 255, 0.45); border: 2px solid rgba(255, 255, 255, 0.7); }
+
+.za-tbtn { position: absolute; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.55); background: rgba(20, 24, 34, 0.55); color: #fff; font: inherit; font-weight: 900; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.za-tbtn:active { background: rgba(255, 91, 58, 0.8); }
+.za-tbtn-fire { right: calc(26px + env(safe-area-inset-right, 0px)); bottom: calc(26px + env(safe-area-inset-bottom, 0px)); width: 96px; height: 96px; font-size: 1.1rem; background: rgba(255, 91, 58, 0.5); }
+.za-tbtn-reload { right: calc(140px + env(safe-area-inset-right, 0px)); bottom: calc(34px + env(safe-area-inset-bottom, 0px)); width: 68px; height: 68px; font-size: 1.3rem; }
+.za-tbtn-pause { top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); width: 48px; height: 48px; font-size: 1.1rem; letter-spacing: 1px; }
+
+/* the HUD makes room for the thumbs */
+.za-touch .za-hud { left: calc(18px + env(safe-area-inset-left, 0px)); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+.za-touch .za-ammo-now { font-size: 2rem; }
+.za-touch .za-health { width: 170px; height: 18px; margin-bottom: 6px; }
+.za-touch .za-reload-hint { display: none; }
+.za-touch .za-crosshair { width: 8px; height: 8px; margin: -4px 0 0 -4px; }
+
+/* "rotate your phone" screen (portrait on a touch device) */
+.za-rotate { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px; text-align: center; background: #0b0d12; }
+.za-rotate-icon { width: 84px; height: 130px; margin: 0 auto 22px; border: 4px solid #ff5b3a; border-radius: 16px; animation: za-rot 2.2s ease-in-out infinite; }
+@keyframes za-rot { 0%, 25% { transform: rotate(0deg); } 65%, 100% { transform: rotate(-90deg); } }
+.za-rotate p { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; }
+.za-rotate small { color: rgba(241, 243, 248, 0.65); line-height: 1.8; }
+
+@media (max-height: 520px) {
+  .za-panel { padding: 14px 18px; }
+  .za-title { font-size: 2rem; }
+  .za-subtitle { margin-bottom: 8px; }
+  .za-help { gap: 4px; margin-bottom: 8px; }
+  .za-note, .za-foot, .za-credit { margin-bottom: 8px; }
+  .za-top { top: 6px; }
+  .za-banner { top: 14%; }
+  .za-banner-title { font-size: 2rem; }
+}
+
+/* ---- phase 8: accessibility ---- */
+@media (prefers-reduced-motion: reduce) {
+  .za-rotate-icon, .za-lowhealth { animation: none; }
+  .za-hitmarker, .za-damage { animation-duration: 0.01s; }
+  .za-health-fill { transition: none; }
+}
+.za-btn:focus-visible, .za-tab:focus-visible, .za-tbtn:focus-visible, .za-check input:focus-visible, .za-field select:focus-visible {
+  outline: 3px solid #ffd166; outline-offset: 2px;
+}
