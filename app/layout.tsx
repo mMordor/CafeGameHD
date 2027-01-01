@@ -26,7 +26,7 @@ const galada = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "GameZone | رزرو سیستم و کنسول",
+  title: "Caffe HD | رزرو سیستم و کنسول",
   description: "مشخصات دقیق سیستم‌های گیمینگ و کنسول PS5 را ببینید و جای خود را آنلاین رزرو کنید.",
   other:{
     enamad : "78078666"
