@@ -26,14 +26,16 @@ const galada = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Caffe HD | رزرو سیستم و کنسول",
+  title: "GameZone | رزرو سیستم و کنسول",
   description: "مشخصات دقیق سیستم‌های گیمینگ و کنسول PS5 را ببینید و جای خود را آنلاین رزرو کنید.",
+  other:{
+    enamad : "78078666"
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl" className={`${vazir.variable} ${galada.variable}`}>
-      <meta name="enamad" content="78078666"/>
       <body>
         <CustomCursor/>
         <InitialLoading />
